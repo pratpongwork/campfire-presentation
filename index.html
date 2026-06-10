@@ -160,8 +160,29 @@
     </table>
   </div>
 
-  <!-- SLIDE 5: USE CASES -->
+  <!-- SLIDE 5: TCO -->
   <div class="slide center" id="slide-4">
+    <div class="slide-label">The Math</div>
+    <h2>50 people. 3 years.<br><span class="highlight">Do the math.</span></h2>
+    <div class="tco-layout">
+      <div class="card tco-card">
+        <div class="tco-name"><i class="fa-brands fa-microsoft"></i> Microsoft Teams</div>
+        <div class="tco-price tco-red">$10,800<span class="tco-dash">–</span>$22,500</div>
+        <div class="tco-sub">$6–$12.50 / user / month<br>× 50 users × 36 months</div>
+      </div>
+      <div class="tco-vs">vs</div>
+      <div class="card tco-card tco-winner">
+        <div class="tco-name"><i class="fa-solid fa-fire"></i> Campfire</div>
+        <div class="tco-price tco-green">&lt; $450</div>
+        <div class="tco-sub">$0 software<br>+ one small cloud server (~$6–12/mo)</div>
+      </div>
+    </div>
+    <div class="badge" style="margin-top:26px;"><i class="fa-solid fa-piggy-bank"></i> Save up to ~$22,000 — over 95%</div>
+    <p class="tco-note">Microsoft 365 Business Basic–Standard pricing, June 2026 — and prices rise again in July 2026.<br>Server: 2 GB / 1-core VPS, enough for 250 concurrent users.</p>
+  </div>
+
+  <!-- SLIDE 6: USE CASES -->
+  <div class="slide center" id="slide-5">
     <div class="slide-label">Use Cases</div>
     <h2>Where does it <span class="highlight">fit</span>?</h2>
     <div class="use-cases-grid" style="margin-top:22px;">
@@ -198,8 +219,8 @@
     </div>
   </div>
 
-  <!-- SLIDE 6: SYSTEM REQUIREMENTS -->
-  <div class="slide center" id="slide-5">
+  <!-- SLIDE 7: SYSTEM REQUIREMENTS -->
+  <div class="slide center" id="slide-6">
     <div class="slide-label">System Requirements</div>
     <h2>Scales with your <span class="highlight">team</span></h2>
     <p class="subtitle" style="margin-bottom:22px;">Runs lean. Even 1 CPU handles 250 concurrent users.</p>
@@ -227,13 +248,43 @@
     </div>
   </div>
 
-  <!-- SLIDE 7: INSTALLATION -->
-  <div class="slide center" id="slide-6">
+  <!-- SLIDE 8: TECH STACK -->
+  <div class="slide center" id="slide-7">
+    <div class="slide-label">Under the Hood</div>
+    <h2>Boring tech.<br><span class="highlight">One container.</span></h2>
+    <p class="subtitle" style="margin-bottom:20px;">Everything ships inside a single Docker image — no moving parts to babysit.</p>
+    <div class="grid-2" style="max-width:760px;">
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
+        <h3>Ruby on Rails</h3>
+        <p>The framework 37signals created and still runs Basecamp &amp; HEY on. Battle-tested, readable code.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+        <h3>SQLite</h3>
+        <p>Single-file database — zero setup, and backup is just copying one file. Standard Active Record, so you can swap engines: the code is yours.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Redis + Resque</h3>
+        <p>Caching, real-time messaging, and background jobs — bundled inside the container, not extra servers to run.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fa-brands fa-docker"></i></div>
+        <h3>Docker, all-in-one</h3>
+        <p>Web app, jobs, file serving, and auto-SSL via Let's Encrypt in one image. <code class="inline-code">docker ps</code> shows one container. That's the stack.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: INSTALLATION -->
+  <div class="slide center" id="slide-8">
     <div class="slide-label">Installation</div>
     <h2>One command.<br><span class="highlight">That's it.</span></h2>
     <div class="spacer"></div>
     <div class="code-block">
-      <span class="prompt">$</span>curl https://get.once.com/campfire | sh
+      <span class="prompt">$</span><span id="installCmd">curl https://get.once.com/campfire | sh</span>
+      <button class="copy-btn" onclick="copyInstall(this)" title="Copy command" aria-label="Copy install command"><i class="fa-regular fa-copy"></i></button>
     </div>
     <div class="grid-3" style="max-width:700px;margin-top:22px;">
       <div class="card center" style="padding:18px 16px;">
@@ -251,10 +302,49 @@
     </div>
   </div>
 
-  <!-- SLIDE 8: OPEN SOURCE -->
-  <div class="slide center" id="slide-7">
+  <!-- SLIDE 10: LIVE DEMO -->
+  <div class="slide center" id="slide-9">
+    <div class="slide-label">Live Demo</div>
+    <h2>Don't take my word for it —<br><span class="highlight">join right now</span></h2>
+    <div class="demo-layout">
+      <div class="qr-card">
+        <svg viewBox="4 4 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR code linking to demo-campfire.onbananacoding.com"><path stroke="#0D0D1A" d="M4 4.5h7m2 0h1m1 0h1m1 0h7m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h1m1 0h3m1 0h2m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m3 0h2m3 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h2m2 0h2m2 0h1m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h5m1 0h2m1 0h4m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m5 0h1m2 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2m1 0h3m1 0h2m1 0h2M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m2 0h1m3 0h1m2 0h1M4 13.5h6m1 0h1m1 0h4m3 0h2m2 0h4m1 0h1m2 0h1M5 14.5h2m1 0h4m1 0h1m3 0h1m3 0h2m1 0h2m1 0h1m2 0h3M4 15.5h1m1 0h4m2 0h8m1 0h1m6 0h1m2 0h1M8 16.5h1m1 0h2m3 0h1m1 0h1m1 0h3m3 0h2m2 0h1m1 0h2M4 17.5h4m1 0h1m1 0h2m1 0h1m5 0h2m2 0h3m2 0h1m2 0h1M5 18.5h1m1 0h1m2 0h2m8 0h1m1 0h1m3 0h4m1 0h2M4 19.5h4m4 0h2m3 0h7m2 0h1m1 0h2m1 0h1M4 20.5h3m1 0h5m5 0h1m1 0h2m1 0h4m2 0h1m1 0h2M9 21.5h1m2 0h5m3 0h1m3 0h3m2 0h2m1 0h1M4 22.5h1m5 0h1m2 0h1m2 0h2m3 0h1m2 0h1m1 0h3m2 0h2M5 23.5h2m2 0h1m2 0h1m1 0h3m3 0h2m2 0h1m4 0h1m1 0h1M4 24.5h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h3m2 0h5M12 25.5h1m2 0h3m2 0h2m1 0h2m3 0h1m1 0h3M4 26.5h7m4 0h1m2 0h1m3 0h3m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m3 0h1m1 0h3m2 0h2m1 0h1m3 0h2m1 0h1M4 28.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m2 0h5M4 29.5h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m2 0h1m3 0h2m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m3 0h1m2 0h1m2 0h3m2 0h1M4 31.5h1m5 0h1m4 0h1m2 0h2m1 0h1m2 0h1m1 0h2m3 0h1M4 32.5h7m1 0h1m1 0h2m1 0h2m1 0h2m1 0h6m2 0h2"/></svg>
+        <div class="qr-hint"><i class="fa-solid fa-mobile-screen"></i> Scan to join the chat</div>
+      </div>
+      <div class="demo-side">
+        <a class="demo-url" href="https://demo-campfire.onbananacoding.com" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> demo-campfire.onbananacoding.com <i class="fa-solid fa-arrow-up-right-from-square link-ic"></i></a>
+        <ul class="demo-list">
+          <li>
+            <div class="fi"><i class="fa-solid fa-terminal"></i></div>
+            <div class="fi-text">
+              <div><strong>SSH into the real server</strong></div>
+              <div class="desc">See exactly what's running — one Docker container, that's all</div>
+            </div>
+          </li>
+          <li>
+            <div class="fi"><i class="fa-solid fa-comments"></i></div>
+            <div class="fi-text">
+              <div><strong>Chat together, live</strong></div>
+              <div class="desc">Rooms, DMs, @mentions — from your own phone, right now</div>
+            </div>
+          </li>
+          <li>
+            <div class="fi"><i class="fa-solid fa-robot"></i></div>
+            <div class="fi-text">
+              <div><strong>Bot API in one line</strong></div>
+              <div class="desc">Post a message into the room with a single <code>curl</code> command</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: OPEN SOURCE -->
+  <div class="slide center" id="slide-10">
     <div class="slide-label">Open Source</div>
     <h2>You get the <span class="highlight">code</span></h2>
+    <p class="subtitle" style="margin-top:10px;">Launched in 2024 at <strong style="color:var(--text);">$299 one-time</strong> under the ONCE model —<br>then open-sourced under MIT in August 2025. Same product. <span class="highlight" style="font-weight:700;">Now free.</span></p>
     <div class="grid-2" style="max-width:740px;margin-top:22px;">
       <div class="card">
         <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
@@ -279,8 +369,8 @@
     </div>
   </div>
 
-  <!-- SLIDE 9: CTA -->
-  <div class="slide center" id="slide-8">
+  <!-- SLIDE 12: CTA -->
+  <div class="slide center" id="slide-11">
     <div class="hero-icon"><i class="fa-solid fa-fire"></i></div>
     <div class="slide-label">Get Started</div>
     <h1>Free. Forever.<br><span class="highlight">No catch.</span></h1>
@@ -295,12 +385,31 @@
     </div>
   </div>
 
+  <!-- SLIDE 13: THANK YOU / Q&A -->
+  <div class="slide center" id="slide-12">
+    <div class="slide-label">Q&amp;A</div>
+    <h1>Thank <span class="highlight">you!</span></h1>
+    <p class="subtitle">Questions? Fire away — or keep chatting in the demo room.</p>
+    <div class="thanks-row">
+      <div class="qr-card qr-mini">
+        <svg viewBox="4 4 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR code linking to demo-campfire.onbananacoding.com"><path stroke="#0D0D1A" d="M4 4.5h7m2 0h1m1 0h1m1 0h7m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h1m1 0h3m1 0h2m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m3 0h2m3 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h2m2 0h2m2 0h1m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h5m1 0h2m1 0h4m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m5 0h1m2 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2m1 0h3m1 0h2m1 0h2M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m2 0h1m3 0h1m2 0h1M4 13.5h6m1 0h1m1 0h4m3 0h2m2 0h4m1 0h1m2 0h1M5 14.5h2m1 0h4m1 0h1m3 0h1m3 0h2m1 0h2m1 0h1m2 0h3M4 15.5h1m1 0h4m2 0h8m1 0h1m6 0h1m2 0h1M8 16.5h1m1 0h2m3 0h1m1 0h1m1 0h3m3 0h2m2 0h1m1 0h2M4 17.5h4m1 0h1m1 0h2m1 0h1m5 0h2m2 0h3m2 0h1m2 0h1M5 18.5h1m1 0h1m2 0h2m8 0h1m1 0h1m3 0h4m1 0h2M4 19.5h4m4 0h2m3 0h7m2 0h1m1 0h2m1 0h1M4 20.5h3m1 0h5m5 0h1m1 0h2m1 0h4m2 0h1m1 0h2M9 21.5h1m2 0h5m3 0h1m3 0h3m2 0h2m1 0h1M4 22.5h1m5 0h1m2 0h1m2 0h2m3 0h1m2 0h1m1 0h3m2 0h2M5 23.5h2m2 0h1m2 0h1m1 0h3m3 0h2m2 0h1m4 0h1m1 0h1M4 24.5h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h3m2 0h5M12 25.5h1m2 0h3m2 0h2m1 0h2m3 0h1m1 0h3M4 26.5h7m4 0h1m2 0h1m3 0h3m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m3 0h1m1 0h3m2 0h2m1 0h1m3 0h2m1 0h1M4 28.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m2 0h5M4 29.5h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m2 0h1m3 0h2m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m3 0h1m2 0h1m2 0h3m2 0h1M4 31.5h1m5 0h1m4 0h1m2 0h2m1 0h1m2 0h1m1 0h2m3 0h1M4 32.5h7m1 0h1m1 0h2m1 0h2m1 0h2m1 0h6m2 0h2"/></svg>
+        <div class="qr-hint"><i class="fa-solid fa-mobile-screen"></i> Demo room</div>
+      </div>
+      <div class="thanks-contact">
+        <a class="demo-url" href="https://demo-campfire.onbananacoding.com" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> demo-campfire.onbananacoding.com <i class="fa-solid fa-arrow-up-right-from-square link-ic"></i></a>
+        <div class="contact-line"><i class="fa-solid fa-user"></i> Pratpong Muaengwong</div>
+        <div class="contact-line"><i class="fa-solid fa-envelope"></i> <a href="mailto:pratpong@bananacoding.com">pratpong@bananacoding.com</a></div>
+        <div class="contact-line"><i class="fa-brands fa-github"></i> github.com/basecamp/once-campfire</div>
+      </div>
+    </div>
+  </div>
+
 </div><!-- /deck -->
 
 <nav class="nav">
   <button id="btnPrev" onclick="navigate(-1)" disabled><i class="fa-solid fa-arrow-left"></i></button>
   <div class="dots" id="dots"></div>
-  <span class="slide-counter" id="counter">1 / 9</span>
+  <span class="slide-counter" id="counter">1 / 13</span>
   <button id="btnNext" onclick="navigate(1)"><i class="fa-solid fa-arrow-right"></i></button>
 </nav>
 

@@ -34,4 +34,34 @@ document.addEventListener('keydown', e => {
   if (e.key === 'End')  goTo(total - 1);
 });
 
+function copyInstall(btn) {
+  const cmd = document.getElementById('installCmd').textContent.trim();
+  const done = () => {
+    btn.classList.add('copied');
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+    btn.blur();
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+    }, 1600);
+  };
+  // Fallback for non-secure contexts (e.g. file://) or denied clipboard permission
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = cmd;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    done();
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(cmd).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
 document.getElementById('progressBar').style.width = `${(1 / total) * 100}%`;
